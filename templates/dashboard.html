@@ -1,0 +1,191 @@
+
+{% extends "base.html" %}
+
+{% block title %}Panel de estudiantes{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+
+    <div>
+        <h2 class="fw-bold mb-1">
+            Panel de estudiantes
+        </h2>
+
+        <p class="text-muted mb-0">
+            Administra la información académica
+        </p>
+    </div>
+
+    <a href="{{ url_for('student_create') }}"
+       class="btn btn-primary">
+        + Nuevo estudiante
+    </a>
+
+</div>
+
+<div class="row mb-4">
+
+    <div class="col-md-4">
+
+        <div class="card dashboard-card border-0 shadow-sm">
+
+            <div class="card-body">
+
+                <p class="text-muted mb-1">
+                    Total de estudiantes
+                </p>
+
+                <h2 class="fw-bold text-primary">
+                    {{ total }}
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="card border-0 shadow-sm">
+
+    <div class="card-header bg-white py-3">
+
+        <div class="row align-items-center">
+
+            <div class="col-md-5">
+                <h5 class="fw-bold mb-0">
+                    Lista de estudiantes
+                </h5>
+            </div>
+
+            <div class="col-md-7 mt-3 mt-md-0">
+
+                <form method="GET"
+                      action="{{ url_for('dashboard') }}"
+                      class="d-flex gap-2">
+
+                    <input type="search"
+                           name="buscar"
+                           class="form-control"
+                           placeholder="Buscar por nombre, cédula o correo..."
+                           value="{{ buscar }}">
+
+                    <button class="btn btn-outline-primary">
+                        Buscar
+                    </button>
+
+                    {% if buscar %}
+                    <a href="{{ url_for('dashboard') }}"
+                       class="btn btn-outline-secondary">
+                        Limpiar
+                    </a>
+                    {% endif %}
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="card-body p-0">
+
+        <div class="table-responsive">
+
+            <table class="table table-hover align-middle mb-0">
+
+                <thead class="table-light">
+
+                    <tr>
+                        <th>ID</th>
+                        <th>Estudiante</th>
+                        <th>Cédula</th>
+                        <th>Correo</th>
+                        <th>Carrera</th>
+                        <th>Semestre</th>
+                        <th>Acciones</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for estudiante in estudiantes %}
+
+                    <tr>
+
+                        <td>{{ estudiante.id }}</td>
+
+                        <td class="fw-semibold">
+                            {{ estudiante.nombre }}
+                            {{ estudiante.apellido }}
+                        </td>
+
+                        <td>{{ estudiante.cedula }}</td>
+
+                        <td>{{ estudiante.correo }}</td>
+
+                        <td>{{ estudiante.carrera }}</td>
+
+                        <td>
+                            <span class="badge bg-primary">
+                                {{ estudiante.semestre }}
+                            </span>
+                        </td>
+
+                        <td>
+
+                            <div class="d-flex gap-1">
+
+                                <a href="{{ url_for('student_detail', id=estudiante.id) }}"
+                                   class="btn btn-sm btn-outline-info">
+                                    Ver
+                                </a>
+
+                                <a href="{{ url_for('student_edit', id=estudiante.id) }}"
+                                   class="btn btn-sm btn-outline-primary">
+                                    Editar
+                                </a>
+
+                                <a href="{{ url_for('student_delete', id=estudiante.id) }}"
+                                   class="btn btn-sm btn-outline-danger">
+                                    Eliminar
+                                </a>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                        <td colspan="7"
+                            class="text-center py-5 text-muted">
+
+                            {% if buscar %}
+                                No se encontraron estudiantes con esa búsqueda.
+                            {% else %}
+                                Todavía no hay estudiantes registrados.
+                            {% endif %}
+
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

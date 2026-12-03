@@ -1,0 +1,76 @@
+
+body {
+    background-color: #f4f6f9;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #263238;
+    min-height: 100vh;
+}
+
+.navbar {
+    background: linear-gradient(
+        90deg,
+        #174ea6,
+        #2563eb
+    ) !important;
+}
+
+.navbar-brand {
+    font-size: 1.2rem;
+}
+
+.auth-container {
+    max-width: 460px;
+    margin: 45px auto;
+}
+
+.card {
+    border-radius: 14px;
+}
+
+.dashboard-card {
+    border-left: 5px solid #2563eb !important;
+    border-radius: 12px;
+}
+
+.form-control,
+.form-select {
+    border-radius: 8px;
+    padding: 11px 13px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 0.2rem rgba(37, 99, 235, 0.12);
+}
+
+.btn {
+    border-radius: 8px;
+    font-weight: 500;
+}
+
+.table th {
+    font-size: 0.85rem;
+    color: #526071;
+    white-space: nowrap;
+}
+
+.table td {
+    font-size: 0.9rem;
+}
+
+footer {
+    font-size: 0.85rem;
+}
+
+@media (max-width: 768px) {
+
+    .auth-container {
+        margin: 20px auto;
+    }
+
+    .card-body {
+        padding: 20px !important;
+    }
+
+}

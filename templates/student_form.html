@@ -1,0 +1,211 @@
+
+{% extends "base.html" %}
+
+{% block title %}
+{{ 'Editar estudiante' if estudiante else 'Nuevo estudiante' }}
+{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+
+    <div class="col-lg-9">
+
+        <div class="card border-0 shadow-sm">
+
+            <div class="card-header bg-white p-4">
+
+                <h3 class="fw-bold mb-1">
+                    {{ 'Editar estudiante' if estudiante else 'Registrar estudiante' }}
+                </h3>
+
+                <p class="text-muted mb-0">
+                    Ingresa la información del estudiante
+                </p>
+
+            </div>
+
+            <div class="card-body p-4">
+
+                <form method="POST"
+                      enctype="multipart/form-data">
+
+                    <input type="hidden"
+                           name="csrf_token"
+                           value="{{ csrf_token() }}">
+
+                    <div class="row">
+
+                        <div class="col-md-6 mb-3">
+
+                            <label class="form-label">
+                                Nombre
+                            </label>
+
+                            <input type="text"
+                                   name="nombre"
+                                   class="form-control"
+                                   maxlength="100"
+                                   value="{{ estudiante.nombre if estudiante else '' }}"
+                                   required>
+
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+
+                            <label class="form-label">
+                                Apellido
+                            </label>
+
+                            <input type="text"
+                                   name="apellido"
+                                   class="form-control"
+                                   maxlength="100"
+                                   value="{{ estudiante.apellido if estudiante else '' }}"
+                                   required>
+
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+
+                            <label class="form-label">
+                                Cédula
+                            </label>
+
+                            <input type="text"
+                                   name="cedula"
+                                   class="form-control"
+                                   maxlength="30"
+                                   value="{{ estudiante.cedula if estudiante else '' }}"
+                                   required>
+
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+
+                            <label class="form-label">
+                                Correo electrónico
+                            </label>
+
+                            <input type="email"
+                                   name="correo"
+                                   class="form-control"
+                                   maxlength="254"
+                                   value="{{ estudiante.correo if estudiante else '' }}"
+                                   required>
+
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+
+                            <label class="form-label">
+                                Carrera universitaria
+                            </label>
+
+                            <input type="text"
+                                   name="carrera"
+                                   class="form-control"
+                                   maxlength="120"
+                                   placeholder="Ej. Ingeniería en Sistemas"
+                                   value="{{ estudiante.carrera if estudiante else '' }}"
+                                   required>
+
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+
+                            <label class="form-label">
+                                Semestre
+                            </label>
+
+                            <select name="semestre"
+                                    class="form-select"
+                                    required>
+
+                                <option value="">
+                                    Seleccionar semestre
+                                </option>
+
+                                {% for i in range(1, 21) %}
+
+                                <option value="{{ i }}"
+                                    {% if estudiante and estudiante.semestre == i %}selected{% endif %}>
+                                    {{ i }}° semestre
+                                </option>
+
+                                {% endfor %}
+
+                            </select>
+
+                        </div>
+
+                        <div class="col-12 mb-4">
+
+                            <label class="form-label">
+                                Fotografía o documento PDF
+                            </label>
+
+                            <input type="file"
+                                   name="archivo"
+                                   class="form-control"
+                                   accept=".jpg,.jpeg,.png,.pdf">
+
+                            <div class="form-text">
+                                Formatos permitidos: JPG, JPEG, PNG y PDF.
+                                Tamaño máximo: 5 MB.
+                            </div>
+
+                            {% if estudiante and estudiante.archivo %}
+
+                            <div class="alert alert-info mt-3">
+
+                                Ya existe un archivo:
+
+                                <strong>
+                                    {{ estudiante.archivo_nombre }}
+                                </strong>
+
+                                <br>
+
+                                <a href="{{ url_for('student_file', id=estudiante.id) }}"
+                                   target="_blank">
+                                    Ver archivo actual
+                                </a>
+
+                                <p class="mb-0 mt-1">
+                                    Si seleccionas otro archivo, reemplazarás el actual.
+                                </p>
+
+                            </div>
+
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+                    <div class="d-flex gap-2">
+
+                        <button type="submit"
+                                class="btn btn-primary px-4">
+                            {{ 'Guardar cambios' if estudiante else 'Registrar estudiante' }}
+                        </button>
+
+                        <a href="{{ url_for('dashboard') }}"
+                           class="btn btn-outline-secondary">
+                            Cancelar
+                        </a>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
